@@ -1,9 +1,9 @@
 import type { Worker, VoiceMessage, IndustryTag } from '@/types';
 
 export const industryTags: IndustryTag[] = [
-  { type: 'factory', label: '工厂', count: 328 },
-  { type: 'convenience', label: '便利店', count: 156 },
-  { type: 'security', label: '保安', count: 203 },
+  { type: 'factory', label: '工厂' },
+  { type: 'convenience', label: '便利店' },
+  { type: 'security', label: '保安' },
 ];
 
 export const workers: Worker[] = [

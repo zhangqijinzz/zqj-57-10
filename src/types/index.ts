@@ -94,5 +94,4 @@ export interface Achievement {
 export interface IndustryTag {
   type: IndustryType;
   label: string;
-  count: number;
 }

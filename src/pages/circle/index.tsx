@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, Button, ScrollView } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
@@ -128,6 +128,14 @@ const CirclePage: React.FC = () => {
   const onlineCount = localWorkers.filter((w) => w.status === 'on_shift').length;
   const voiceCount = localWorkers.filter((w) => w.voiceMessage).length;
 
+  const industryCounts = useMemo(() => {
+    const counts: Record<IndustryType, number> = { factory: 0, convenience: 0, security: 0 };
+    localWorkers.forEach((w) => {
+      counts[w.industry]++;
+    });
+    return counts;
+  }, [localWorkers]);
+
   return (
     <ScrollView className={styles.page} scrollY>
       <View className={styles.header}>
@@ -152,7 +160,7 @@ const CirclePage: React.FC = () => {
             onClick={() => handleTabClick(tag.type)}
           >
             <Text className={styles.tabLabel}>{tag.label}</Text>
-            <Text className={styles.tabCount}>{tag.count}</Text>
+            <Text className={styles.tabCount}>{industryCounts[tag.type]}</Text>
           </View>
         ))}
       </ScrollView>
